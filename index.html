@@ -1,5 +1,5 @@
 <!doctype html><html lang=pt-BR><head><meta charset=utf-8>
-<meta name=ver content="20261203d">
+<meta name=ver content="20261203e">
 <script>(()=>{try{const v=document.querySelector('meta[name=ver]').content;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name=ver content="([^"]+)"/);if(m&&m[1]!==v&&!sessionStorage.getItem('rl'+m[1])){sessionStorage.setItem('rl'+m[1],1);const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u)}}).catch(()=>{})}catch(e){}})()</script>
 
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#0d0d0f">
@@ -71,10 +71,11 @@ h2{font-size:26px;line-height:1.15;font-weight:900;margin:6px 0 6px}.p{color:var
 <button class=btn onclick=go(9)>Próximo</button></section>
 
 <section class=scr id=s9><div class=grow><h2>Qual é a sua <b>impressora</b>?</h2><p class=p>Com ela a gente calcula a energia e o custo da hora da máquina.</p>
-<div class=chips id=imps></div>
+<select id=imp style="width:100%;height:64px;margin-top:18px;background:var(--card);border:2px solid var(--or);border-radius:16px;color:#fff;font:800 18px Inter;padding:0 14px"></select>
+<div class=hint id=impinfo></div>
 <div class=chips style="margin-top:12px"><label class=chip style="cursor:text">Consumo médio<small>watts</small><input id=w type=number inputmode=numeric style="width:100%;background:none;border:0;color:#fff;font:900 22px Inter;margin-top:4px;outline:none"></label>
 <label class=chip style="cursor:text">Quanto pagou<small>reais</small><input id=pi type=number inputmode=decimal style="width:100%;background:none;border:0;color:#fff;font:900 22px Inter;margin-top:4px;outline:none"></label></div>
-<p class=small style="text-align:left">Valores médios de mercado, imprimindo PLA. Pode ajustar.</p></div>
+</div>
 <button class=btn onclick=go(4)>Próximo</button></section>
 
 <section class=scr id=s4><div class=grow><h2>Quanto custa o seu <b>rolo</b> de 1 kg?</h2>
@@ -109,8 +110,13 @@ function chips(el,arr,fn){E(el).innerHTML=arr.map((a,i)=>`<button class=chip dat
 chips('tipos',T,t=>{lido('','',0);const o=t[0]=='Outro';E('outro').style.display=E('okOutro').style.display=o?'block':'none';S.m=t[4];S.e=t[5];S.nome=o?'':t[0];
 if(o){E('g').value='';E('hh').value='';E('mm').value='';E('nome').focus();return}E('g').value=t[2];setMin(t[3]*60);setTimeout(()=>go(2),180)});
 E('nome').oninput=()=>S.nome=E('nome').value.trim();
-const IM=[['Bambu A1 mini','~80 W · R$ 2.000',80,2000],['Bambu A1','~95 W · R$ 3.300',95,3300],['Bambu P1S / P1P','~110 W · R$ 5.500',110,5500],['Bambu X1C','~130 W · R$ 9.000',130,9000],['Creality Ender 3 V3','~110 W · R$ 1.600',110,1600],['Creality K1','~150 W · R$ 3.500',150,3500],['Elegoo Neptune 4','~120 W · R$ 2.000',120,2000],['Outra','média do mercado',120,3000]];
-chips('imps',IM,i=>{E('w').value=i[2];E('pi').value=i[3]});E('w').value=120;E('pi').value=3000;
+const IM=[['Bambu Lab','A1 mini',80,2000,1],['Bambu Lab','A1',95,3300,1],['Bambu Lab','P1P',110,4500,1],['Bambu Lab','P1S',105,5500,1],['Bambu Lab','X1 Carbon',105,9000,1],['Bambu Lab','H2D',197,15000,1],
+['Creality','Ender-3 V3 SE',100,1500,0],['Creality','Ender-3 V3 KE',100,1900,0],['Creality','K1C',110,3000,0],['Creality','K2 Plus',200,8000,0],
+['Elegoo','Neptune 4 Pro',110,2000,0],['Elegoo','Centauri Carbon',110,2500,0],['Anycubic','Kobra 3',100,2500,0],
+['Snapmaker','U1',120,6000,0],['Prusa','MK4S',80,7000,1],['Prusa','Core One',90,9000,1],['Outra','Outra impressora',100,3000,0]];
+E('imp').innerHTML=[...new Set(IM.map(i=>i[0]))].map(b=>`<optgroup label="${b}">`+IM.map((i,k)=>i[0]==b?`<option value=${k}>${b=='Outra'?i[1]:b+' '+i[1]}</option>`:'').join('')+'</optgroup>').join('');
+function setImp(){const i=IM[E('imp').value];E('w').value=i[2];E('pi').value=i[3];E('impinfo').innerHTML=`Consumo médio imprimindo PLA: <b>${i[2]} W</b> · `+(i[4]?'dado oficial do fabricante.':'estimativa (o fabricante só informa a potência máxima, que não é o consumo real).')+' O valor pago é uma média de mercado: ajuste para o seu.'}
+E('imp').onchange=setImp;E('imp').value=1;setImp();
 chips('rolos',RO,r=>E('r').value=r[2]);E('r').value=89.9;
 chips('canais',CA,c=>{S.c=CA.indexOf(c);setTimeout(()=>go(6),180)});
 function res(soMes){const N=Math.max(1,Math.round(V('n'))),hrs=HRS(),hm=V('w')/1000*.95+V('pi')/5000*1.3,ene=hrs*V('w')/1000*.95/N,des=hrs*V('pi')/5000*1.3/N,mo=S.m/60*25,PREP=30/60*25,prep=PREP/N;
