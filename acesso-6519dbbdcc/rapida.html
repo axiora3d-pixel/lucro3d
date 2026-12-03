@@ -27,12 +27,15 @@ details summary{cursor:pointer;color:var(--mut);font-weight:700;font-size:14px;m
 a.btn{display:block;background:var(--or);color:#0d0d0f;text-align:center;font:900 17px Inter;padding:16px;border-radius:999px;text-decoration:none;margin-top:16px}
 .cam{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;background:#24150a;border:2px dashed var(--or);color:#fff;font:800 17px Inter;padding:16px;border-radius:16px;cursor:pointer}
 .st{color:var(--mut);font-size:14px;margin-top:8px;min-height:18px}.need{border-color:var(--or)!important;animation:pulse 1.2s 3}@keyframes pulse{50%{box-shadow:0 0 0 4px #ff7a1a55}}
+#start{display:grid;gap:12px;margin-top:18px}.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;color:#fff;font:900 19px Inter;cursor:pointer}.opt span{display:block;font:500 14px Inter;color:var(--mut);margin-top:4px}.opt:first-child{border-color:var(--or)}
+#aviso{background:#24150a;border:1px solid var(--or);border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700;font-size:14px;display:none}
 </style></head><body><div class=app>
 <div class=logo>stratelle<b>.</b></div>
 <h1>Calculadora rápida pelo fatiador</h1>
 <p class=p>Copie os números do resultado do fatiamento. O custo atualiza enquanto você digita.</p>
 
-<label class=cam for=foto>📷 Tirar foto do fatiador (ou enviar print)</label>
+<div id=start><button class=opt id=bm>✍️ Fazer manual<span>Digite peso e tempo do fatiador</span></button><label class=opt for=foto>📷 Tirar foto do fatiador<span>Ou envie um print da tela</span></label></div>
+<div id=main style="display:none"><div id=aviso></div><label class=cam for=foto style="display:none">📷 Tirar foto do fatiador (ou enviar print)</label>
 <input id=foto type=file accept="image/*" capture=environment hidden>
 <div class=st id=st>A foto lê peso e tempo sozinha. Você só confere e completa o resto.</div>
 <div class=grid>
@@ -64,7 +67,7 @@ a.btn{display:block;background:var(--or);color:#0d0d0f;text-align:center;font:90
 
 
 <p class=small>Desgaste = valor da impressora ÷ vida útil × 1,3 (manutenção e peças). Taxas de marketplace são exemplos e mudam: confira no site de cada canal.</p>
-</div><script>
+</div></div><script>
 const E=id=>document.getElementById(id),V=id=>parseFloat(String(E(id).value).replace(',','.'))||0,R=x=>'R$ '+x.toFixed(2).replace('.',',');
 function calc(){const h=V('hh')+V('mm')/60,fil=V('g')*V('r')/1000,fal=fil*V('f')/100,
 ene=h*V('w')/1000*V('kwh'),des=V('vida')?h*V('imp')/V('vida')*1.3:0,mo=V('m')/60*V('hr'),J=fil+fal+ene+des+mo+V('e');
@@ -93,4 +96,4 @@ document.querySelectorAll('.need').forEach(x=>x.classList.remove('need'));[...fa
 st.innerHTML=(ok.length?'✅ Li: '+ok.join(' e ')+'. ':'⚠️ Não consegui ler tudo. ')+'Agora confira <b>o preço do seu rolo</b> e <b>onde vende</b>'+(falta.length?' e preencha o que faltou':'')+'.';
 E('r').focus()}catch(e){st.textContent='Não deu para ler a foto. Tente um print da tela do fatiador ou digite os números.'}}
 E('foto').addEventListener('change',e=>e.target.files[0]&&ler(e.target.files[0]));
-</script></body></html>
+</script><script>(()=>{const go=()=>{E('start').style.display='none';E('main').style.display='block'};E('bm').onclick=()=>{go();E('g').focus()};E('foto').addEventListener('change',go);if(location.search.includes('g='))go()})()</script></body></html>
