@@ -29,6 +29,10 @@ h2{font-size:26px;line-height:1.15;font-weight:900;margin:6px 0 6px}.p{color:var
 .box{background:var(--card);border-radius:18px;padding:16px;margin-top:12px}.box h3{font-size:12px;letter-spacing:1.5px;color:var(--mut);margin-bottom:6px}
 .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.row:last-child{border:0}.row b{font-weight:800}
 .hl{color:var(--or)}details summary{list-style:none;cursor:pointer;font-weight:700;color:var(--mut);padding:4px 0}
+.cam{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;background:#24150a;border:2px dashed var(--or);color:#fff;font:800 16px/1.3 Inter;padding:16px;border-radius:16px;cursor:pointer;text-align:center}
+.ref{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-top:18px}.ref p{color:var(--mut);font-size:14px;line-height:1.4;margin-bottom:10px}.ref svg{display:block;width:100%;height:auto;border-radius:10px}
+.lido{display:none;background:#0e2418;color:var(--ok);border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;margin-top:12px}.lido.on{display:block}.lido.warn{background:#24150a;color:var(--or)}
+.st{color:var(--mut);font-size:14px;margin-top:8px;min-height:18px;text-align:center}
 .small{color:#55555c;font-size:12px;text-align:center;margin-top:14px;line-height:1.4}
 </style></head><body><div class=app>
 <div class=top><i>A</i>AXIORA LAB</div><div class=bar><b id=bar></b></div>
@@ -41,14 +45,30 @@ h2{font-size:26px;line-height:1.15;font-weight:900;margin:6px 0 6px}.p{color:var
 
 <section class=scr id=s1><div class=grow><h2>Que tipo de peça você quer calcular?</h2><p class=p>Escolha a mais parecida. Você ajusta depois.</p>
 <div class=chips id=tipos></div>
-<div id=outro style="display:none;margin-top:14px"><input id=nome type=text maxlength=40 placeholder="Qual é a peça? Ex.: topo de bolo" style="width:100%;height:60px;background:var(--card);border:2px solid var(--or);border-radius:16px;color:#fff;font:700 18px Inter;padding:0 16px"></div></div>
+<div id=outro style="display:none;margin-top:14px"><input id=nome type=text maxlength=40 placeholder="Qual é a peça? Ex.: topo de bolo" style="width:100%;height:60px;background:var(--card);border:2px solid var(--or);border-radius:16px;color:#fff;font:700 18px Inter;padding:0 16px"></div>
+<div class=ref><p>📸 <b style="color:#fff">Mais preciso:</b> depois de fatiar, fotografe a tela do resumo. A calculadora lê o <b style="color:#fff">tempo total (1)</b> e o <b style="color:#fff">peso em gramas (2)</b> sozinha.</p><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" role="img" aria-label="Exemplo da tela de resumo do fatiador com tempo total e peso">
+<rect width="320" height="170" fill="#1f2228"/><rect width="320" height="26" fill="#2b2f37"/>
+<text x="12" y="17" fill="#cfd3da" font-size="11" font-weight="700">Resultado do fatiamento</text>
+<rect x="12" y="38" width="120" height="96" rx="6" fill="#2b2f37"/><path d="M42 118 L72 58 L102 118 Z" fill="#3a8f5c"/><rect x="36" y="118" width="72" height="6" fill="#55606e"/>
+<text x="146" y="52" fill="#8b93a0" font-size="10">Tempo total</text><text x="146" y="70" fill="#fff" font-size="16" font-weight="800">7h8m</text>
+<rect x="141" y="40" width="96" height="38" rx="8" fill="none" stroke="#FF7A1A" stroke-width="2.5"/>
+<text x="146" y="98" fill="#8b93a0" font-size="10">Filamento usado</text><text x="146" y="116" fill="#fff" font-size="16" font-weight="800">201,62 g</text>
+<rect x="141" y="86" width="96" height="38" rx="8" fill="none" stroke="#FF7A1A" stroke-width="2.5"/>
+<text x="146" y="150" fill="#8b93a0" font-size="10">Camadas 1–312 · Altura 0,2 mm</text>
+<circle cx="258" cy="59" r="10" fill="#FF7A1A"/><text x="258" y="63" fill="#0d0d0f" font-size="12" font-weight="900" text-anchor="middle">1</text>
+<circle cx="258" cy="105" r="10" fill="#FF7A1A"/><text x="258" y="109" fill="#0d0d0f" font-size="12" font-weight="900" text-anchor="middle">2</text>
+</svg>
+<label class=cam for=foto>📷 Tire foto das informações no fatiador para um cálculo mais preciso</label>
+<input id=foto type=file accept="image/*" capture=environment hidden><div class=st id=st></div></div></div>
 <button id=okOutro class=btn style="display:none" onclick=go(2)>Próximo</button></section>
 
 <section class=scr id=s2><div class=grow><h2>Quanto ela <b>pesa</b>?</h2><p class=p>Com os suportes. O fatiador mostra esse número.</p>
+<div class=lido id=lido2></div>
 <div class=num><button onclick="st('g',-5)">−</button><input id=g type=number inputmode=decimal><button onclick="st('g',5)">+</button></div><div class=unit>gramas</div></div>
 <button class=btn onclick=go(3)>Próximo</button></section>
 
 <section class=scr id=s3><div class=grow><h2>Quanto tempo <b>imprimindo</b>?</h2><p class=p>Copie o tempo que o fatiador mostra. Ex.: <b style="color:#fff">2h 30m</b> = 2 horas e 30 minutos.</p>
+<div class=lido id=lido3></div>
 <div class=num><button onclick="stm(-60)">−</button><input id=hh type=number inputmode=numeric min=0 onchange=nm()><button onclick="stm(60)">+</button></div><div class=unit>horas</div>
 <div class=num style="margin-top:14px"><button onclick="stm(-15)">−</button><input id=mm type=number inputmode=numeric min=0 max=59 onchange=nm()><button onclick="stm(15)">+</button></div><div class=unit>minutos</div></div>
 <button class=btn onclick=go(8)>Próximo</button></section>
@@ -87,7 +107,7 @@ function st(id,d){E(id).value=Math.max(0,+(V(id)+d).toFixed(2))}
 function setMin(t){t=Math.max(0,Math.round(t));E('hh').value=Math.floor(t/60);E('mm').value=t%60}
 function stm(d){setMin(V('hh')*60+V('mm')+d)}function nm(){setMin(V('hh')*60+V('mm'))}const HRS=()=>V('hh')+V('mm')/60;
 function chips(el,arr,fn){E(el).innerHTML=arr.map((a,i)=>`<button class=chip data-i=${i}>${a[0]}<small>${a[1]}</small></button>`).join('');E(el).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;E(el).querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');fn(arr[b.dataset.i])}}
-chips('tipos',T,t=>{const o=t[0]=='Outro';E('outro').style.display=E('okOutro').style.display=o?'block':'none';S.m=t[4];S.e=t[5];S.nome=o?'':t[0];
+chips('tipos',T,t=>{lido('','',0);const o=t[0]=='Outro';E('outro').style.display=E('okOutro').style.display=o?'block':'none';S.m=t[4];S.e=t[5];S.nome=o?'':t[0];
 if(o){E('g').value='';E('hh').value='';E('mm').value='';E('nome').focus();return}E('g').value=t[2];setMin(t[3]*60);setTimeout(()=>go(2),180)});
 E('nome').oninput=()=>S.nome=E('nome').value.trim();
 chips('rolos',RO,r=>E('r').value=r[2]);E('r').value=89.9;
@@ -102,4 +122,23 @@ ${[['Filamento',fil],['Falhas (10%)',fal],['Energia + desgaste',maq],['Seu tempo
 <p style="color:#cfcfd4;margin-top:8px;font-size:15px">Só de filamento são ${R(fil)}. O resto (${R(J-fil)}) é o que quase todo mundo esquece.</p>
 ${N>1?`<p style="color:#cfcfd4;margin-top:8px;font-size:15px">Produzindo <b>${N}</b> de uma vez, cada peça sai <b class=hl>${R(J1-J)}</b> mais barata do que fazer uma só (${R(J1)}).</p>`:`<p style="color:#cfcfd4;margin-top:8px;font-size:15px">Dica: produzindo 10 de uma vez, cada uma sairia ${R(J-PREP*.9)}.</p>`}</div>`;go(7);E('bar').style.width='100%'}
 const m=S.liq*V('q');E('mes').innerHTML=m<0?`São <b style="color:var(--bad)">${R(-m)}</b> de prejuízo por mês.`:`Lucro de <b style="color:var(--ok)">${R(m)}</b> por mês.`+(V('v')<ideal?` Com o preço certo: <b class=hl>${R(((ideal*(1-com-.06)-tx-J))*V('q'))}</b>.`:'')}
+function lido(a,b,ok){['lido2','lido3'].forEach((id,i)=>{const x=E(id),m=i?b:a;x.className='lido'+(m?' on':'')+(ok===false&&m.startsWith('⚠')?' warn':'');x.innerHTML=m})}
+async function ler(file){const st=E('st');st.textContent='⏳ Lendo a foto… (a 1ª vez leva alguns segundos)';
+try{if(!window.Tesseract){await new Promise((ok,er)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=ok;sc.onerror=er;document.head.appendChild(sc)})}
+const img=await createImageBitmap(file),k=Math.min(3,2400/Math.max(img.width,img.height))||1,cv=document.createElement('canvas');cv.width=img.width*k;cv.height=img.height*k;const cx=cv.getContext('2d');cx.drawImage(img,0,0,cv.width,cv.height);
+const d=cx.getImageData(0,0,cv.width,cv.height),px=d.data;let sum=0;for(let i=0;i<px.length;i+=4)sum+=px[i]+px[i+1]+px[i+2];const dark=sum/(px.length/4)/3<128;
+for(let i=0;i<px.length;i+=4){let y=.3*px[i]+.59*px[i+1]+.11*px[i+2];if(dark)y=255-y;px[i]=px[i+1]=px[i+2]=y}cx.putImageData(d,0,0);
+const {data:{text}}=await Tesseract.recognize(cv,'por+eng');const t=text.replace(/\s+/g,' ');window._ocr=text;
+let g=null;const gs=[...t.matchAll(/(\d+[.,]?\d*)\s*g\b/gi)].map(x=>parseFloat(x[1].replace(',','.'))).filter(x=>x>0&&x<20000);if(gs.length)g=Math.max(...gs);
+if(!g){const w=t.match(/\d+[.,]?\d*\s*m\s+(\d+)[.,](\d{0,2})\s*[g9q]\b/i);if(w)g=parseFloat(w[1]+'.'+w[2])}
+if(!g){const w=t.match(/\d+[.,]?\d*\s*m\s+(\d{3,})9\b/);if(w){const n=w[1];g=n.length>3?parseFloat(n.slice(0,-2)+'.'+n.slice(-2)):+n}}
+let hh=null,mm=null;const tt=t.match(/tempo\s*total[^0-9]*((\d+)\s*d\s*)?((\d+)\s*h)?\s*((\d+)\s*m)?/i)||t.match(/((\d+)\s*d\s*)?(\d+)\s*h\s*(\d+)\s*m(?!m)/i);
+if(tt){if(/tempo/i.test(tt[0])){hh=(+tt[2]||0)*24+(+tt[4]||0);mm=+tt[6]||0}else{hh=(+tt[2]||0)*24+(+tt[3]||0);mm=+tt[4]||0}}
+if(hh!==null&&!(hh||mm))hh=null;
+if(!g&&hh===null){st.textContent='⚠️ Não consegui ler os números. Tente uma foto mais de perto, reta e sem reflexo, ou escolha um tipo acima.';return}
+E('tipos').querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));E('outro').style.display=E('okOutro').style.display='none';
+S.m=10;S.e=3;S.nome='';E('g').value=g?String(+g.toFixed(2)):'';if(hh!==null)setMin(hh*60+mm);else{E('hh').value='';E('mm').value=''}
+lido(g?'✅ Li o peso na foto. Confira e toque em Próximo.':'⚠️ Não achei o peso na foto. Digite os gramas.',hh!==null?'✅ Li o tempo na foto. Confira e toque em Próximo.':'⚠️ Não achei o tempo na foto. Digite as horas e minutos.',false);
+st.textContent='';go(2)}catch(e){st.textContent='⚠️ Não deu para ler a foto. Tente de novo ou escolha um tipo acima.'}finally{E('foto').value=''}}
+E('foto').addEventListener('change',e=>e.target.files[0]&&ler(e.target.files[0]));
 </script></body></html>
