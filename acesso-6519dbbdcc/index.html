@@ -1,0 +1,156 @@
+<!doctype html><html lang=pt-BR><head><meta name=robots content=noindex><meta charset=utf-8>
+<meta name=ver content="20261203f">
+<script>(()=>{try{const v=document.querySelector('meta[name=ver]').content;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name=ver content="([^"]+)"/);if(m&&m[1]!==v&&!sessionStorage.getItem('rl'+m[1])){sessionStorage.setItem('rl'+m[1],1);const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u)}}).catch(()=>{})}catch(e){}})()</script>
+
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#0d0d0f">
+<title>Sua peça 3D dá lucro? · Axiora</title>
+<meta property="og:title" content="Sua peça 3D dá lucro ou prejuízo? Descubra em 30 segundos">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel=stylesheet>
+<style>
+:root{--bg:#0d0d0f;--card:#17171b;--line:#2a2a30;--or:#FF7A1A;--mut:#9a9aa3;--ok:#3ddc84;--bad:#ff5a5a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;overscroll-behavior:none}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:3px;font-size:12px;color:var(--mut);height:40px}
+.top i{width:26px;height:26px;border-radius:50%;background:var(--or);display:grid;place-items:center;color:#0d0d0f;font-style:normal;font-size:15px}
+.bar{height:5px;background:var(--line);border-radius:9px;margin:6px 0 18px;overflow:hidden}.bar b{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.scr{display:none;flex:1;flex-direction:column;animation:in .3s}.scr.on{display:flex}@keyframes in{from{opacity:0;transform:translateX(20px)}}
+h1{font-size:34px;line-height:1.08;font-weight:900;margin:14px 0 12px}h1 b,h2 b{color:var(--or)}
+h2{font-size:26px;line-height:1.15;font-weight:900;margin:6px 0 6px}.p{color:var(--mut);font-size:17px;line-height:1.45}
+.grow{flex:1}.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 12px;font:700 16px Inter;color:#fff;text-align:left;min-height:64px}
+#tipos .chip:last-child{grid-column:1/-1}.chip small{display:block;color:var(--mut);font-weight:500;font-size:13px;margin-top:3px}.chip.sel{border-color:var(--or);background:#24150a}
+.num{display:flex;align-items:center;gap:10px;margin-top:26px}
+.num button{width:64px;height:64px;border-radius:18px;border:0;background:var(--card);color:#fff;font:900 30px Inter}
+.num input{flex:1;min-width:0;height:72px;background:var(--card);border:2px solid var(--line);border-radius:18px;color:#fff;font:900 34px Inter;text-align:center}
+.num input:focus{outline:none;border-color:var(--or)}.unit{text-align:center;color:var(--mut);margin-top:8px;font-weight:600}
+.hint{background:var(--card);border-radius:14px;padding:14px;color:#cfcfd4;font-size:15px;line-height:1.45;margin-top:18px}
+.btn{display:block;width:100%;border:0;background:var(--or);color:#0d0d0f;font:900 19px Inter;padding:20px;border-radius:999px;text-align:center;text-decoration:none;margin-top:16px}
+.ghost{background:transparent;color:var(--mut);border:2px solid var(--line)}
+.verd{border-radius:22px;padding:22px;text-align:center;margin-top:6px}.verd span{font-weight:700;font-size:16px}.verd b{display:block;font-size:48px;font-weight:900;margin:4px 0}
+.verd.bad{background:#2a0f0f;color:var(--bad)}.verd.ok{background:#0e2418;color:var(--ok)}.verd p{color:#e6e6ea;font-size:15px;line-height:1.4}
+.box{background:var(--card);border-radius:18px;padding:16px;margin-top:12px}.box h3{font-size:12px;letter-spacing:1.5px;color:var(--mut);margin-bottom:6px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.row:last-child{border:0}.row b{font-weight:800}
+.hl{color:var(--or)}details summary{list-style:none;cursor:pointer;font-weight:700;color:var(--mut);padding:4px 0}
+.cam{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;background:#24150a;border:2px dashed var(--or);color:#fff;font:800 16px/1.3 Inter;padding:16px;border-radius:16px;cursor:pointer;text-align:center}
+.ref{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-top:18px}.ref p{color:var(--mut);font-size:14px;line-height:1.4;margin-bottom:10px}.ref img{display:block;width:100%;height:auto;border-radius:10px}
+.lido{display:none;background:#0e2418;color:var(--ok);border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;margin-top:12px}.lido.on{display:block}.lido.warn{background:#24150a;color:var(--or)}
+.st{color:var(--mut);font-size:14px;margin-top:8px;min-height:18px;text-align:center}
+.small{color:#55555c;font-size:12px;text-align:center;margin-top:14px;line-height:1.4}
+</style></head><body><div class=app>
+<div class=top><i>A</i>AXIORA LAB</div><div class=bar><b id=bar></b></div>
+
+<section class="scr on" id=s0><div class=grow>
+<h1>Sua peça 3D dá <b>lucro</b> ou <b>prejuízo?</b></h1>
+<p class=p>Responda 5 perguntas rápidas e veja o custo real, o preço certo e quanto você ganha (ou perde) por mês.</p>
+<div class=hint>⚡ Leva 30 segundos. Inclui o que quase todo mundo esquece: falhas, energia, desgaste da máquina e o seu tempo.</div></div>
+<button class=btn onclick=go(1)>Começar</button></section>
+
+<section class=scr id=s1><div class=grow><h2>Que tipo de peça você quer calcular?</h2><p class=p>Escolha a mais parecida. Você ajusta depois.</p>
+<div class=chips id=tipos></div>
+<div id=outro style="display:none;margin-top:14px"><input id=nome type=text maxlength=40 placeholder="Qual é a peça? Ex.: topo de bolo" style="width:100%;height:60px;background:var(--card);border:2px solid var(--or);border-radius:16px;color:#fff;font:700 18px Inter;padding:0 16px"></div>
+<div class=ref><p>📸 <b style="color:#fff">Mais preciso:</b> depois de fatiar, fotografe a tela do resumo. A calculadora lê o <b style="color:#fff">tempo total (1)</b> e o <b style="color:#fff">peso em gramas (2)</b> sozinha.</p><img src="fatiador-exemplo.jpg" width=900 height=455 alt="Exemplo: tela Resultado do fatiamento com Tempo total (1) e peso em gramas (2) destacados" loading=lazy>
+<label class=cam for=foto>📷 Tire foto das informações no fatiador para um cálculo mais preciso</label>
+<input id=foto type=file accept="image/*" capture=environment hidden><div class=st id=st></div></div></div>
+<button id=okOutro class=btn style="display:none" onclick=go(2)>Próximo</button></section>
+
+<section class=scr id=s2><div class=grow><h2>Quanto ela <b>pesa</b>?</h2><p class=p>Com os suportes. O fatiador mostra esse número. Se forem várias peças na mesa, use o peso da mesa inteira.</p>
+<div class=lido id=lido2></div>
+<div class=num><button onclick="st('g',-5)">−</button><input id=g type=number inputmode=decimal><button onclick="st('g',5)">+</button></div><div class=unit>gramas</div></div>
+<button class=btn onclick=go(3)>Próximo</button></section>
+
+<section class=scr id=s3><div class=grow><h2>Quanto tempo <b>imprimindo</b>?</h2><p class=p>Copie o tempo que o fatiador mostra. Ex.: <b style="color:#fff">2h 30m</b> = 2 horas e 30 minutos. Várias peças na mesa? Use o tempo total da mesa.</p>
+<div class=lido id=lido3></div>
+<div class=num><button onclick="stm(-60)">−</button><input id=hh type=number inputmode=numeric min=0 onchange=nm()><button onclick="stm(60)">+</button></div><div class=unit>horas</div>
+<div class=num style="margin-top:14px"><button onclick="stm(-15)">−</button><input id=mm type=number inputmode=numeric min=0 max=59 onchange=nm()><button onclick="stm(15)">+</button></div><div class=unit>minutos</div></div>
+<button class=btn onclick=go(8)>Próximo</button></section>
+
+<section class=scr id=s8><div class=grow><h2>Quantas peças saem <b>nessa impressão</b>?</h2><p class=p>Quantas peças iguais você coloca na mesa de uma vez. O peso e o tempo que você informou são divididos entre elas.</p>
+<div class=num><button onclick="st('n',-1);fixN()">−</button><input id=n type=number inputmode=numeric min=1 value=1 onchange=fixN()><button onclick="st('n',1);fixN()">+</button></div><div class=unit>peças na mesa</div>
+<div class=hint>💡 Imprimir várias de uma vez não diminui o filamento de cada peça. O que fica mais barato é a preparação (fatiar, limpar e preparar a mesa, retirar as peças), que é feita uma vez só para a mesa inteira.</div></div>
+<button class=btn onclick=go(9)>Próximo</button></section>
+
+<section class=scr id=s9><div class=grow><h2>Qual é a sua <b>impressora</b>?</h2><p class=p>Com ela a gente calcula a energia e o custo da hora da máquina.</p>
+<select id=imp style="width:100%;height:64px;margin-top:18px;background:var(--card);border:2px solid var(--or);border-radius:16px;color:#fff;font:800 18px Inter;padding:0 14px"></select>
+<div class=hint id=impinfo></div>
+<div class=chips style="margin-top:12px"><label class=chip style="cursor:text">Consumo médio<small>watts</small><input id=w type=number inputmode=numeric style="width:100%;background:none;border:0;color:#fff;font:900 22px Inter;margin-top:4px;outline:none"></label>
+<label class=chip style="cursor:text">Quanto pagou<small>reais</small><input id=pi type=number inputmode=decimal style="width:100%;background:none;border:0;color:#fff;font:900 22px Inter;margin-top:4px;outline:none"></label></div>
+</div>
+<button class=btn onclick=go(4)>Próximo</button></section>
+
+<section class=scr id=s4><div class=grow><h2>Quanto custa o seu <b>rolo</b> de 1 kg?</h2>
+<div class=chips id=rolos></div>
+<div class=num><button onclick="st('r',-5)">−</button><input id=r type=number inputmode=decimal><button onclick="st('r',5)">+</button></div><div class=unit>reais</div></div>
+<button class=btn onclick=go(5)>Próximo</button></section>
+
+<section class=scr id=s5><div class=grow><h2>Onde você <b>vende</b>?</h2><div class=chips id=canais></div></div></section>
+
+<section class=scr id=s6><div class=grow><h2>Quanto você <b>cobra hoje</b> por essa peça?</h2><p class=p>Se ainda não vende, coloque quanto pensou em cobrar.</p>
+<div class=num><button onclick="st('v',-1)">−</button><input id=v type=number inputmode=decimal><button onclick="st('v',1)">+</button></div><div class=unit>reais</div>
+<h2 style="font-size:20px;margin-top:28px">Quanto gasta de <b>embalagem</b> por peça?</h2><p class=p>Caixa, saquinho, papel, etiqueta, brinde.</p>
+<div class=num><button onclick="st('e',-0.5)">−</button><input id=e type=number inputmode=decimal value=4.5><button onclick="st('e',0.5)">+</button></div><div class=unit>reais por peça</div></div>
+<button class=btn onclick=res()>Ver meu resultado</button></section>
+
+<section class=scr id=s7><div id=out></div>
+<div class=box><h3>QUANTAS DESSAS VOCÊ VENDE POR MÊS?</h3>
+<div class=num style="margin-top:8px"><button onclick="st('q',-5);res(1)">−</button><input id=q type=number value=30 inputmode=numeric oninput=res(1)><button onclick="st('q',5);res(1)">+</button></div><div id=mes class=unit style="font-size:17px;color:#fff;margin-top:12px"></div></div>
+<div class=box><h3>QUER ISSO PARA TODOS OS SEUS PRODUTOS?</h3><p style="color:#ddd;line-height:1.5;margin:6px 0 4px">O <b>Kit de Precificação 3D</b> calcula até 50 peças de uma vez, gera orçamento pronto para o cliente, controla suas vendas e traz 2 bônus.</p>
+<a class=btn href="https://pay.hotmart.com/K108719673C?off=qzsxc4v8">Quero o kit completo · R$ 47</a></div>
+<button class="btn ghost" onclick=go(1)>Calcular outra peça</button>
+<p class=small>Valores médios de mercado para energia (R$ 0,95/kWh), vida útil da impressora de 5.000 h (+30% de manutenção), sua hora a R$ 25, 30 min de preparação por lote, 10% de falhas, 6% de imposto e 30% de lucro. Taxas de marketplace são exemplos e mudam: confirme no site de cada canal.</p></section>
+</div><script>
+const T=[['Chaveiro','8 g · 30 min',8,.5,3,.8],['Suporte de celular','45 g · 2h',45,2,5,2],['Vaso médio','85 g · 3h30',85,3.5,10,4.5],['Miniatura','6 g · 1h30',6,1.5,25,1],['Luminária','150 g · 9h',150,9,15,10],['Peça grande','320 g · 12h',320,12,20,8],['Outro','digite qual é a peça',0,0,10,3]];
+const RO=[['PLA comum','R$ 89,90',89.9],['PLA premium','R$ 119,90',119.9],['PETG','R$ 109,90',109.9],['Seda / especial','R$ 139,90',139.9]];
+const CA=[['WhatsApp / direto','sem taxa',0,0],['Loja própria','~5% pagamento',.05,0],['Shopee','~20% + R$ 4',.2,4],['Mercado Livre','~16% + R$ 6',.16,6],['Elo7','~18%',.18,0],['Ainda não vendo','',0,0]];
+let S={m:10,e:4.5,c:0};const E=id=>document.getElementById(id),V=id=>+E(id).value||0,R=x=>'R$ '+x.toFixed(2).replace('.',',');
+const ORD=[0,1,2,3,8,9,4,5,6,7];function fixN(){E('n').value=Math.max(1,Math.round(V('n')))}
+function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));E('s'+n).classList.add('on');E('bar').style.width=(ORD.indexOf(n)/9*100)+'%';scrollTo(0,0)}
+function st(id,d){E(id).value=Math.max(0,+(V(id)+d).toFixed(2))}
+function setMin(t){t=Math.max(0,Math.round(t));E('hh').value=Math.floor(t/60);E('mm').value=t%60}
+function stm(d){setMin(V('hh')*60+V('mm')+d)}function nm(){setMin(V('hh')*60+V('mm'))}const HRS=()=>V('hh')+V('mm')/60;
+function chips(el,arr,fn){E(el).innerHTML=arr.map((a,i)=>`<button class=chip data-i=${i}>${a[0]}<small>${a[1]}</small></button>`).join('');E(el).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;E(el).querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');fn(arr[b.dataset.i])}}
+chips('tipos',T,t=>{lido('','',0);const o=t[0]=='Outro';E('outro').style.display=E('okOutro').style.display=o?'block':'none';S.m=t[4];S.e=t[5];E('e').value=t[5];S.nome=o?'':t[0];
+if(o){E('g').value='';E('hh').value='';E('mm').value='';E('nome').focus();return}E('g').value=t[2];setMin(t[3]*60);setTimeout(()=>go(2),180)});
+E('nome').oninput=()=>S.nome=E('nome').value.trim();
+const IM=[['Bambu Lab','A1 mini',80,2000,1],['Bambu Lab','A1',95,3300,1],['Bambu Lab','P1P',110,4500,1],['Bambu Lab','P1S',105,5500,1],['Bambu Lab','X1 Carbon',105,9000,1],['Bambu Lab','H2D',197,15000,1],
+['Creality','Ender-3 V3 SE',100,1500,0],['Creality','Ender-3 V3 KE',100,1900,0],['Creality','K1C',110,3000,0],['Creality','K2 Plus',200,8000,0],
+['Elegoo','Neptune 4 Pro',110,2000,0],['Elegoo','Centauri Carbon',110,2500,0],['Anycubic','Kobra 3',100,2500,0],
+['Snapmaker','U1',120,6000,0],['Prusa','MK4S',80,7000,1],['Prusa','Core One',90,9000,1],['Outra','Outra impressora',100,3000,0]];
+E('imp').innerHTML=[...new Set(IM.map(i=>i[0]))].map(b=>`<optgroup label="${b}">`+IM.map((i,k)=>i[0]==b?`<option value=${k}>${b=='Outra'?i[1]:b+' '+i[1]}</option>`:'').join('')+'</optgroup>').join('');
+function setImp(){const i=IM[E('imp').value];E('w').value=i[2];E('pi').value=i[3];E('impinfo').innerHTML=`Consumo médio imprimindo PLA: <b>${i[2]} W</b> · `+(i[4]?'dado oficial do fabricante.':'estimativa (o fabricante só informa a potência máxima, que não é o consumo real).')+' O valor pago é uma média de mercado: ajuste para o seu.'}
+E('imp').onchange=setImp;E('imp').value=1;setImp();
+chips('rolos',RO,r=>E('r').value=r[2]);E('r').value=89.9;
+chips('canais',CA,c=>{S.c=CA.indexOf(c);setTimeout(()=>go(6),180)});
+function res(soMes){const N=Math.max(1,Math.round(V('n'))),hrs=HRS(),hm=V('w')/1000*.95+V('pi')/5000*1.3,ene=hrs*V('w')/1000*.95/N,des=hrs*V('pi')/5000*1.3/N,mo=S.m/60*25,PREP=30/60*25,prep=PREP/N;
+const fil=V('g')*V('r')/1000/N,fal=fil*.1,J=fil+fal+ene+des+mo+V('e')+prep;
+const [cn,,com,tx]=CA[S.c],ideal=(J+tx)/(1-com-.06-.3),v=V('v'),liq=v*(1-com-.06)-tx-J;S.liq=liq;
+if(!soMes){E('out').innerHTML=(S.nome?`<h2 style="font-size:20px;margin-bottom:10px">${S.nome.replace(/</g,'&lt;')}</h2>`:'')+`<div class="verd ${liq<0?'bad':'ok'}"><span>${liq<0?'Você PERDE por peça':'Você lucra por peça'}</span><b>${R(Math.abs(liq))}</b>
+<p>${liq<0?'Cobrando '+R(v)+', cada venda tira dinheiro do seu bolso.':(v<ideal?'Dá lucro, mas abaixo dos 30% saudáveis.':'Preço saudável. Bom trabalho!')}</p></div>
+<div class=box><h3>PREÇO CERTO ${S.c==5?'(VENDA DIRETA)':'· '+cn.toUpperCase()}</h3><div class=row><span>Você cobra</span><b>${R(v)}</b></div><div class=row><span>Preço certo</span><b class=hl>${R(ideal)}</b></div></div>
+<div class=box><details><summary>Custo real: <span class=hl>${R(J)}</span> · ver detalhes ▾</summary>
+${[['Filamento',fil],['Falhas (10%)',fal],['Energia',ene],['Desgaste da impressora',des],['Seu tempo (acabamento)',mo],['Embalagem',V('e')],[`Preparação da mesa${N>1?` (÷ ${N})`:''}`,prep]].map(([a,x])=>`<div class=row><span>${a}</span><b>${R(x)}</b></div>`).join('')}
+<h3 style="margin-top:14px">VENDENDO A ${R(v)}${S.c==5?'':' · '+cn.toUpperCase()}</h3>
+${[[com?`Taxa da plataforma (${Math.round(com*100)}%)`:'Taxa da plataforma',-v*com],...(tx?[['Tarifa fixa por venda',-tx]]:[]),['Imposto (6%)',-v*.06],['Custo real da peça',-J],['Sobra para você',liq]].map(([a,x],i,arr)=>`<div class=row><span>${a}</span><b style="color:${i==arr.length-1?(x<0?'var(--bad)':'var(--ok)'):'#fff'}">${x<0&&i<arr.length-1?'− '+R(-x):R(x)}</b></div>`).join('')}</details>
+<p style="color:#cfcfd4;margin-top:8px;font-size:15px">Só de filamento são ${R(fil)}. O resto (${R(J-fil)}) é o que quase todo mundo esquece.</p>
+<p style="color:#cfcfd4;margin-top:8px;font-size:15px">Hora da sua máquina: <b>${R(hm)}</b> (energia + desgaste).${N>1?` Valores por peça, com a mesa de ${N} peças dividida entre elas.`:''}</p></div>`;go(7);E('bar').style.width='100%'}
+const m=S.liq*V('q');E('mes').innerHTML=m<0?`São <b style="color:var(--bad)">${R(-m)}</b> de prejuízo por mês.`:`Lucro de <b style="color:var(--ok)">${R(m)}</b> por mês.`+(V('v')<ideal?` Com o preço certo: <b class=hl>${R(((ideal*(1-com-.06)-tx-J))*V('q'))}</b>.`:'')}
+function lido(a,b,ok){['lido2','lido3'].forEach((id,i)=>{const x=E(id),m=i?b:a;x.className='lido'+(m?' on':'')+(ok===false&&m.startsWith('⚠')?' warn':'');x.innerHTML=m})}
+async function ler(file){const st=E('st');st.textContent='⏳ Lendo a foto… (a 1ª vez leva alguns segundos)';
+try{if(!window.Tesseract){await new Promise((ok,er)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=ok;sc.onerror=er;document.head.appendChild(sc)})}
+const img=await createImageBitmap(file),k=Math.min(3,2400/Math.max(img.width,img.height))||1,cv=document.createElement('canvas');cv.width=img.width*k;cv.height=img.height*k;const cx=cv.getContext('2d');cx.drawImage(img,0,0,cv.width,cv.height);
+const d=cx.getImageData(0,0,cv.width,cv.height),px=d.data;let sum=0;for(let i=0;i<px.length;i+=4)sum+=px[i]+px[i+1]+px[i+2];const dark=sum/(px.length/4)/3<128;
+for(let i=0;i<px.length;i+=4){let y=.3*px[i]+.59*px[i+1]+.11*px[i+2];if(dark)y=255-y;px[i]=px[i+1]=px[i+2]=y}cx.putImageData(d,0,0);
+const {data:{text}}=await Tesseract.recognize(cv,'por+eng');const t=text.replace(/\s+/g,' ');window._ocr=text;
+let g=null;const gs=[...t.matchAll(/(\d+[.,]?\d*)\s*g\b/gi)].map(x=>parseFloat(x[1].replace(',','.'))).filter(x=>x>0&&x<20000);if(gs.length)g=Math.max(...gs);
+if(!g){const w=t.match(/\d+[.,]?\d*\s*m\s+(\d+)[.,](\d{0,2})\s*[g9q]\b/i);if(w)g=parseFloat(w[1]+'.'+w[2])}
+if(!g){const w=t.match(/\d+[.,]?\d*\s*m\s+(\d{3,})9\b/);if(w){const n=w[1];g=n.length>3?parseFloat(n.slice(0,-2)+'.'+n.slice(-2)):+n}}
+let hh=null,mm=null;const tt=t.match(/tempo\s*total[^0-9]*((\d+)\s*d\s*)?((\d+)\s*h)?\s*((\d+)\s*m)?/i)||t.match(/((\d+)\s*d\s*)?(\d+)\s*h\s*(\d+)\s*m(?!m)/i);
+if(tt){if(/tempo/i.test(tt[0])){hh=(+tt[2]||0)*24+(+tt[4]||0);mm=+tt[6]||0}else{hh=(+tt[2]||0)*24+(+tt[3]||0);mm=+tt[4]||0}}
+if(hh!==null&&!(hh||mm))hh=null;
+if(!g&&hh===null){st.textContent='⚠️ Não consegui ler os números. Tente uma foto mais de perto, reta e sem reflexo, ou escolha um tipo acima.';return}
+E('tipos').querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));E('outro').style.display=E('okOutro').style.display='none';
+S.m=10;S.e=3;E('e').value=3;S.nome='';E('g').value=g?String(+g.toFixed(2)):'';if(hh!==null)setMin(hh*60+mm);else{E('hh').value='';E('mm').value=''}
+lido(g?'✅ Li o peso na foto. Confira e toque em Próximo.':'⚠️ Não achei o peso na foto. Digite os gramas.',hh!==null?'✅ Li o tempo na foto. Confira e toque em Próximo.':'⚠️ Não achei o tempo na foto. Digite as horas e minutos.',false);
+st.textContent='';go(2)}catch(e){st.textContent='⚠️ Não deu para ler a foto. Tente de novo ou escolha um tipo acima.'}finally{E('foto').value=''}}
+E('foto').addEventListener('change',e=>e.target.files[0]&&ler(e.target.files[0]));
+</script></body></html>

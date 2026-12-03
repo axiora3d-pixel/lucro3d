@@ -1,0 +1,96 @@
+<!doctype html><html lang=pt-BR><head><meta name=robots content=noindex><meta charset=utf-8>
+<meta name=ver content="20261203f">
+<script>(()=>{try{const v=document.querySelector('meta[name=ver]').content;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name=ver content="([^"]+)"/);if(m&&m[1]!==v&&!sessionStorage.getItem('rl'+m[1])){sessionStorage.setItem('rl'+m[1],1);const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u)}}).catch(()=>{})}catch(e){}})()</script>
+
+<meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#0d0d0f">
+<title>Calculadora rápida · Stratelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Poppins:wght@700&display=swap" rel=stylesheet>
+<style>
+:root{--bg:#0d0d0f;--card:#17171b;--line:#2a2a30;--or:#FF7A1A;--mut:#9a9aa3;--ok:#3ddc84;--bad:#ff5a5a}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif}
+.app{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+.logo{font:700 22px Poppins;letter-spacing:-.02em}.logo b{color:var(--or)}
+h1{font-size:24px;font-weight:900;margin:14px 0 4px}.p{color:var(--mut);font-size:15px;line-height:1.4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+label{display:block;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--mut);font-weight:700}
+label:focus-within{border-color:var(--or)}
+input,select{width:100%;background:none;border:0;color:#fff;font:900 22px Inter;margin-top:4px;outline:none}
+select{font-size:17px}select option{background:#17171b}
+.t{display:flex;gap:6px;align-items:baseline}.t input{width:50%}.t span{color:var(--mut);font-size:14px}
+.full{grid-column:1/-1}
+.box{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:12px}.box h3{font-size:12px;letter-spacing:1.5px;color:var(--mut);margin-bottom:4px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.row:last-child{border:0}.row b{font-weight:800}
+.big{display:flex;justify-content:space-between;align-items:baseline}.big b{font-size:34px;font-weight:900;color:var(--or)}
+.verd{border-radius:16px;padding:14px 16px;margin-top:12px;font-weight:700}.verd.bad{background:#2a0f0f;color:var(--bad)}.verd.ok{background:#0e2418;color:var(--ok)}
+details summary{cursor:pointer;color:var(--mut);font-weight:700;font-size:14px;margin-top:12px}
+.small{color:#66666d;font-size:12px;line-height:1.4;margin-top:14px}
+a.btn{display:block;background:var(--or);color:#0d0d0f;text-align:center;font:900 17px Inter;padding:16px;border-radius:999px;text-decoration:none;margin-top:16px}
+.cam{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;background:#24150a;border:2px dashed var(--or);color:#fff;font:800 17px Inter;padding:16px;border-radius:16px;cursor:pointer}
+.st{color:var(--mut);font-size:14px;margin-top:8px;min-height:18px}.need{border-color:var(--or)!important;animation:pulse 1.2s 3}@keyframes pulse{50%{box-shadow:0 0 0 4px #ff7a1a55}}
+</style></head><body><div class=app>
+<div class=logo>stratelle<b>.</b></div>
+<h1>Calculadora rápida pelo fatiador</h1>
+<p class=p>Copie os números do resultado do fatiamento. O custo atualiza enquanto você digita.</p>
+
+<label class=cam for=foto>📷 Tirar foto do fatiador (ou enviar print)</label>
+<input id=foto type=file accept="image/*" capture=environment hidden>
+<div class=st id=st>A foto lê peso e tempo sozinha. Você só confere e completa o resto.</div>
+<div class=grid>
+<label>PESO (g)<input id=g type=number inputmode=decimal placeholder="201,62"></label>
+<label>TEMPO TOTAL<div class=t><input id=hh type=number inputmode=numeric placeholder="7"><span>h</span><input id=mm type=number inputmode=numeric placeholder="8"><span>min</span></div></label>
+<label>ROLO 1 kg (R$)<input id=r type=number inputmode=decimal value=90></label>
+<label>EMBALAGEM (R$)<input id=e type=number inputmode=decimal value=3></label>
+<label>SEU TRABALHO (min)<input id=m type=number inputmode=numeric value=15></label>
+<label>FALHAS (%)<input id=f type=number inputmode=decimal value=10></label>
+<label class=full>ONDE VENDE<select id=c>
+<option value="0,0">WhatsApp / venda direta</option><option value="0.05,0">Loja própria (~5%)</option>
+<option value="0.2,4">Marketplace A (~20% + R$ 4)</option><option value="0.16,6">Marketplace B (~16% + R$ 6)</option><option value="0.18,0">Marketplace C (~18%)</option></select></label>
+<label class=full>QUANTO VOCÊ COBRA (opcional)<input id=v type=number inputmode=decimal placeholder="0"></label>
+</div>
+
+<div class=box><div class=big><span>Custo real</span><b id=J>R$ 0,00</b></div></div>
+<div class=box><div class=big><span>Preço certo (30% lucro)</span><b id=P>R$ 0,00</b></div></div>
+<div id=verd></div>
+<div class=box><h3>DE ONDE VEM O CUSTO</h3><div id=det></div></div>
+
+<details><summary>Ajustes avançados ▾</summary><div class=grid>
+<label>ENERGIA (R$/kWh)<input id=kwh type=number inputmode=decimal value=0.95></label>
+<label>POTÊNCIA MÉDIA (W)<input id=w type=number inputmode=numeric value=150></label>
+<label>VALOR DA IMPRESSORA (R$)<input id=imp type=number inputmode=decimal value=3500></label>
+<label>VIDA ÚTIL (horas)<input id=vida type=number inputmode=numeric value=5000></label>
+<label>SUA HORA (R$)<input id=hr type=number inputmode=decimal value=25></label>
+<label>IMPOSTO (%)<input id=tax type=number inputmode=decimal value=6></label>
+</div></details>
+
+<a class=btn href="https://pay.hotmart.com/K108719673C?off=qzsxc4v8">Kit completo: 50 peças, orçamento e controle · R$ 47</a>
+<p class=small>Desgaste = valor da impressora ÷ vida útil × 1,3 (manutenção e peças). Taxas de marketplace são exemplos e mudam: confira no site de cada canal.</p>
+</div><script>
+const E=id=>document.getElementById(id),V=id=>parseFloat(String(E(id).value).replace(',','.'))||0,R=x=>'R$ '+x.toFixed(2).replace('.',',');
+function calc(){const h=V('hh')+V('mm')/60,fil=V('g')*V('r')/1000,fal=fil*V('f')/100,
+ene=h*V('w')/1000*V('kwh'),des=V('vida')?h*V('imp')/V('vida')*1.3:0,mo=V('m')/60*V('hr'),J=fil+fal+ene+des+mo+V('e');
+const [com,tx]=E('c').value.split(',').map(Number),t=V('tax')/100,P=(J+tx)/(1-com-t-.3),v=V('v');
+E('J').textContent=R(J);E('P').textContent=R(P);
+E('det').innerHTML=[['Filamento',fil],['Falhas',fal],['Energia',ene],['Desgaste da impressora',des],['Seu trabalho',mo],['Embalagem',V('e')]].map(([a,x])=>`<div class=row><span>${a}</span><b>${R(x)}</b></div>`).join('');
+if(v){const l=v*(1-com-t)-tx-J;E('verd').innerHTML=`<div class="verd ${l<0?'bad':'ok'}">${l<0?'Você PERDE '+R(-l)+' por peça':'Você lucra '+R(l)+' por peça'}${l>=0&&v<P?' (abaixo dos 30%)':''}</div>`}else E('verd').innerHTML='';
+try{const q=new URLSearchParams();['g','hh','mm','r','v'].forEach(k=>E(k).value&&q.set(k,E(k).value));history.replaceState(null,'','?'+q)}catch(e){}}
+const q=new URLSearchParams(location.search);['g','hh','mm','r','v'].forEach(k=>q.get(k)&&(E(k).value=q.get(k)));
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
+
+async function ler(file){const st=E('st');st.textContent='Lendo a imagem… (a 1ª vez demora uns segundos)';
+try{if(!window.Tesseract){await new Promise((ok,er)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=ok;sc.onerror=er;document.head.appendChild(sc)})}
+const img=await createImageBitmap(file),k=Math.min(3,2400/Math.max(img.width,img.height))||1,cv=document.createElement('canvas');cv.width=img.width*k;cv.height=img.height*k;const cx=cv.getContext('2d');cx.drawImage(img,0,0,cv.width,cv.height);
+const d=cx.getImageData(0,0,cv.width,cv.height),px=d.data;let sum=0;for(let i=0;i<px.length;i+=4)sum+=px[i]+px[i+1]+px[i+2];const dark=sum/(px.length/4)/3<128;
+for(let i=0;i<px.length;i+=4){let y=.3*px[i]+.59*px[i+1]+.11*px[i+2];if(dark)y=255-y;px[i]=px[i+1]=px[i+2]=y}cx.putImageData(d,0,0);
+const {data:{text}}=await Tesseract.recognize(cv,'por+eng');const t=text.replace(/\s+/g,' ');window._ocr=text;
+let g=null,m;const gs=[...t.matchAll(/(\d+[.,]?\d*)\s*g\b/gi)].map(x=>parseFloat(x[1].replace(',','.'))).filter(x=>x>0&&x<20000);if(gs.length)g=Math.max(...gs);
+if(!g){const w=t.match(/\d+[.,]?\d*\s*m\s+(\d+)[.,](\d{0,2})\s*[g9q]\b/i);if(w)g=parseFloat(w[1]+'.'+w[2])}
+if(!g){const w=t.match(/\d+[.,]?\d*\s*m\s+(\d{3,})9\b/);if(w){const n=w[1];g=n.length>3?parseFloat(n.slice(0,-2)+'.'+n.slice(-2)):+n}}
+let hh=null,mm=null;const tt=t.match(/tempo\s*total[^0-9]*((\d+)\s*d\s*)?((\d+)\s*h)?\s*((\d+)\s*m)?/i)||t.match(/((\d+)\s*d\s*)?(\d+)\s*h\s*(\d+)\s*m(?!m)/i);
+if(tt){if(tt[0].match(/tempo/i)){hh=(+tt[2]||0)*24+(+tt[4]||0);mm=+tt[6]||0}else{hh=(+tt[2]||0)*24+(+tt[3]||0);mm=+tt[4]||0}}
+const ok=[];if(g){E('g').value=g;ok.push('peso '+String(g).replace('.',',')+' g')}if(hh!==null&&(hh||mm)){E('hh').value=hh;E('mm').value=mm;ok.push('tempo '+hh+'h'+mm+'min')}
+calc();const falta=[];if(!g)falta.push('g');if(hh===null)falta.push('hh');
+document.querySelectorAll('.need').forEach(x=>x.classList.remove('need'));[...falta,'r','c'].forEach(id=>E(id).closest('label').classList.add('need'));
+st.innerHTML=(ok.length?'✅ Li: '+ok.join(' e ')+'. ':'⚠️ Não consegui ler tudo. ')+'Agora confira <b>o preço do seu rolo</b> e <b>onde vende</b>'+(falta.length?' e preencha o que faltou':'')+'.';
+E('r').focus()}catch(e){st.textContent='Não deu para ler a foto. Tente um print da tela do fatiador ou digite os números.'}}
+E('foto').addEventListener('change',e=>e.target.files[0]&&ler(e.target.files[0]));
+</script></body></html>
