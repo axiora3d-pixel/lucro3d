@@ -46,8 +46,9 @@ h2{font-size:26px;line-height:1.15;font-weight:900;margin:6px 0 6px}.p{color:var
 <div class=num><button onclick="st('g',-5)">−</button><input id=g type=number inputmode=decimal><button onclick="st('g',5)">+</button></div><div class=unit>gramas</div></div>
 <button class=btn onclick=go(3)>Próximo</button></section>
 
-<section class=scr id=s3><div class=grow><h2>Quanto tempo <b>imprimindo</b>?</h2><p class=p>O tempo que o fatiador estima.</p>
-<div class=num><button onclick="st('h',-0.5)">−</button><input id=h type=number step=0.5 inputmode=decimal><button onclick="st('h',0.5)">+</button></div><div class=unit>horas</div></div>
+<section class=scr id=s3><div class=grow><h2>Quanto tempo <b>imprimindo</b>?</h2><p class=p>Copie o tempo que o fatiador mostra. Ex.: <b style="color:#fff">2h 30m</b> = 2 horas e 30 minutos.</p>
+<div class=num><button onclick="stm(-60)">−</button><input id=hh type=number inputmode=numeric min=0 onchange=nm()><button onclick="stm(60)">+</button></div><div class=unit>horas</div>
+<div class=num style="margin-top:14px"><button onclick="stm(-15)">−</button><input id=mm type=number inputmode=numeric min=0 max=59 onchange=nm()><button onclick="stm(15)">+</button></div><div class=unit>minutos</div></div>
 <button class=btn onclick=go(4)>Próximo</button></section>
 
 <section class=scr id=s4><div class=grow><h2>Quanto custa o seu <b>rolo</b> de 1 kg?</h2>
@@ -69,17 +70,19 @@ h2{font-size:26px;line-height:1.15;font-weight:900;margin:6px 0 6px}.p{color:var
 <button class="btn ghost" onclick=go(1)>Calcular outra peça</button>
 <p class=small>Valores médios de mercado para energia (R$ 0,95/kWh), impressora de R$ 3.500, sua hora a R$ 25, 10% de falhas, 6% de imposto e 30% de lucro. Taxas de marketplace são exemplos e mudam: confirme no site de cada canal.</p></section>
 </div><script>
-const T=[['Chaveiro','8 g · 0,5 h',8,.5,3,.8],['Suporte de celular','45 g · 2 h',45,2,5,2],['Vaso médio','85 g · 3,5 h',85,3.5,10,4.5],['Miniatura','6 g · 1,5 h',6,1.5,25,1],['Luminária','150 g · 9 h',150,9,15,10],['Peça grande','320 g · 12 h',320,12,20,8]];
+const T=[['Chaveiro','8 g · 30 min',8,.5,3,.8],['Suporte de celular','45 g · 2h',45,2,5,2],['Vaso médio','85 g · 3h30',85,3.5,10,4.5],['Miniatura','6 g · 1h30',6,1.5,25,1],['Luminária','150 g · 9h',150,9,15,10],['Peça grande','320 g · 12h',320,12,20,8]];
 const RO=[['PLA comum','R$ 89,90',89.9],['PLA premium','R$ 119,90',119.9],['PETG','R$ 109,90',109.9],['Seda / especial','R$ 139,90',139.9]];
 const CA=[['WhatsApp / direto','sem taxa',0,0],['Loja própria','~5% pagamento',.05,0],['Shopee','~20% + R$ 4',.2,4],['Mercado Livre','~16% + R$ 6',.16,6],['Elo7','~18%',.18,0],['Ainda não vendo','',0,0]];
 let S={m:10,e:4.5,c:0};const E=id=>document.getElementById(id),V=id=>+E(id).value||0,R=x=>'R$ '+x.toFixed(2).replace('.',',');
 function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));E('s'+n).classList.add('on');E('bar').style.width=(n/7*100)+'%';scrollTo(0,0)}
 function st(id,d){E(id).value=Math.max(0,+(V(id)+d).toFixed(2))}
+function setMin(t){t=Math.max(0,Math.round(t));E('hh').value=Math.floor(t/60);E('mm').value=t%60}
+function stm(d){setMin(V('hh')*60+V('mm')+d)}function nm(){setMin(V('hh')*60+V('mm'))}const HRS=()=>V('hh')+V('mm')/60;
 function chips(el,arr,fn){E(el).innerHTML=arr.map((a,i)=>`<button class=chip data-i=${i}>${a[0]}<small>${a[1]}</small></button>`).join('');E(el).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;E(el).querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');fn(arr[b.dataset.i])}}
-chips('tipos',T,t=>{E('g').value=t[2];E('h').value=t[3];S.m=t[4];S.e=t[5];setTimeout(()=>go(2),180)});
+chips('tipos',T,t=>{E('g').value=t[2];setMin(t[3]*60);S.m=t[4];S.e=t[5];setTimeout(()=>go(2),180)});
 chips('rolos',RO,r=>E('r').value=r[2]);E('r').value=89.9;
 chips('canais',CA,c=>{S.c=CA.indexOf(c);setTimeout(()=>go(6),180)});
-function res(soMes){const fil=V('g')*V('r')/1000,fal=fil*.1,maq=V('h')*(.95*.15+3500/5000*1.3),mo=S.m/60*25,J=fil+fal+maq+mo+S.e;
+function res(soMes){const fil=V('g')*V('r')/1000,fal=fil*.1,maq=HRS()*(.95*.15+3500/5000*1.3),mo=S.m/60*25,J=fil+fal+maq+mo+S.e;
 const [cn,,com,tx]=CA[S.c],ideal=(J+tx)/(1-com-.06-.3),v=V('v'),liq=v*(1-com-.06)-tx-J;S.liq=liq;
 if(!soMes){E('out').innerHTML=`<div class="verd ${liq<0?'bad':'ok'}"><span>${liq<0?'Você PERDE por peça':'Você lucra por peça'}</span><b>${R(Math.abs(liq))}</b>
 <p>${liq<0?'Cobrando '+R(v)+', cada venda tira dinheiro do seu bolso.':(v<ideal?'Dá lucro, mas abaixo dos 30% saudáveis.':'Preço saudável. Bom trabalho!')}</p></div>
