@@ -22,11 +22,16 @@ select{font-size:17px}select option{background:#17171b}
 details summary{cursor:pointer;color:var(--mut);font-weight:700;font-size:14px;margin-top:12px}
 .small{color:#66666d;font-size:12px;line-height:1.4;margin-top:14px}
 a.btn{display:block;background:var(--or);color:#0d0d0f;text-align:center;font:900 17px Inter;padding:16px;border-radius:999px;text-decoration:none;margin-top:16px}
+.cam{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;background:#24150a;border:2px dashed var(--or);color:#fff;font:800 17px Inter;padding:16px;border-radius:16px;cursor:pointer}
+.st{color:var(--mut);font-size:14px;margin-top:8px;min-height:18px}.need{border-color:var(--or)!important;animation:pulse 1.2s 3}@keyframes pulse{50%{box-shadow:0 0 0 4px #ff7a1a55}}
 </style></head><body><div class=app>
 <div class=logo>stratelle<b>.</b></div>
 <h1>Calculadora rápida pelo fatiador</h1>
 <p class=p>Copie os números do resultado do fatiamento. O custo atualiza enquanto você digita.</p>
 
+<label class=cam for=foto>📷 Tirar foto do fatiador (ou enviar print)</label>
+<input id=foto type=file accept="image/*" capture=environment hidden>
+<div class=st id=st>A foto lê peso e tempo sozinha. Você só confere e completa o resto.</div>
 <div class=grid>
 <label>PESO (g)<input id=g type=number inputmode=decimal placeholder="201,62"></label>
 <label>TEMPO TOTAL<div class=t><input id=hh type=number inputmode=numeric placeholder="7"><span>h</span><input id=mm type=number inputmode=numeric placeholder="8"><span>min</span></div></label>
@@ -67,4 +72,17 @@ if(v){const l=v*(1-com-t)-tx-J;E('verd').innerHTML=`<div class="verd ${l<0?'bad'
 try{const q=new URLSearchParams();['g','hh','mm','r','v'].forEach(k=>E(k).value&&q.set(k,E(k).value));history.replaceState(null,'','?'+q)}catch(e){}}
 const q=new URLSearchParams(location.search);['g','hh','mm','r','v'].forEach(k=>q.get(k)&&(E(k).value=q.get(k)));
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
+
+async function ler(file){const st=E('st');st.textContent='Lendo a imagem… (a 1ª vez demora uns segundos)';
+try{if(!window.Tesseract){await new Promise((ok,er)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=ok;sc.onerror=er;document.head.appendChild(sc)})}
+const {data:{text}}=await Tesseract.recognize(file,'por+eng');const t=text.replace(/\s+/g,' ');window._ocr=text;
+let g=null,m;const gs=[...t.matchAll(/(\d+[.,]?\d*)\s*g\b/gi)].map(x=>parseFloat(x[1].replace(',','.'))).filter(x=>x>0&&x<20000);if(gs.length)g=Math.max(...gs);
+let hh=null,mm=null;const tt=t.match(/tempo\s*total[^0-9]*((\d+)\s*d\s*)?((\d+)\s*h)?\s*((\d+)\s*m)?/i)||t.match(/((\d+)\s*d\s*)?(\d+)\s*h\s*(\d+)\s*m(?!m)/i);
+if(tt){if(tt[0].match(/tempo/i)){hh=(+tt[2]||0)*24+(+tt[4]||0);mm=+tt[6]||0}else{hh=(+tt[2]||0)*24+(+tt[3]||0);mm=+tt[4]||0}}
+const ok=[];if(g){E('g').value=g;ok.push('peso '+String(g).replace('.',',')+' g')}if(hh!==null&&(hh||mm)){E('hh').value=hh;E('mm').value=mm;ok.push('tempo '+hh+'h'+mm+'min')}
+calc();const falta=[];if(!g)falta.push('g');if(hh===null)falta.push('hh');
+document.querySelectorAll('.need').forEach(x=>x.classList.remove('need'));[...falta,'r','c'].forEach(id=>E(id).closest('label').classList.add('need'));
+st.innerHTML=(ok.length?'✅ Li: '+ok.join(' e ')+'. ':'⚠️ Não consegui ler tudo. ')+'Agora confira <b>o preço do seu rolo</b> e <b>onde vende</b>'+(falta.length?' e preencha o que faltou':'')+'.';
+E('r').focus()}catch(e){st.textContent='Não deu para ler a foto. Tente um print da tela do fatiador ou digite os números.'}}
+E('foto').addEventListener('change',e=>e.target.files[0]&&ler(e.target.files[0]));
 </script></body></html>
