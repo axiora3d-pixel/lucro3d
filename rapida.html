@@ -65,7 +65,7 @@ a.btn{display:block;background:var(--or);color:#0d0d0f;text-align:center;font:90
 <label>IMPOSTO (%)<input id=tax type=number inputmode=decimal value=6></label>
 </div></details>
 
-<a class=btn href="https://pay.hotmart.com/K108719673C?off=qzsxc4v8">Kit completo: 50 peças, orçamento e controle · R$ 47</a>
+<a class=btn href="https://pay.hotmart.com/K108719673C?off=qzsxc4v8">Kit completo: planilha para 50 peças, orçamento e controle · R$ 47</a>
 <p class=small>Desgaste = valor da impressora ÷ vida útil × 1,3 (manutenção e peças). Taxas de marketplace são exemplos e mudam: confira no site de cada canal.</p>
 </div></div><script>
 const E=id=>document.getElementById(id),V=id=>parseFloat(String(E(id).value).replace(',','.'))||0,R=x=>'R$ '+x.toFixed(2).replace('.',',');
@@ -96,7 +96,7 @@ document.querySelectorAll('.need').forEach(x=>x.classList.remove('need'));[...fa
 st.innerHTML=(ok.length?'✅ Li: '+ok.join(' e ')+'. ':'⚠️ Não consegui ler tudo. ')+'Agora confira <b>o preço do seu rolo</b> e <b>onde vende</b>'+(falta.length?' e preencha o que faltou':'')+'.';
 E('r').focus()}catch(e){st.textContent='Não deu para ler a foto. Tente um print da tela do fatiador ou digite os números.'}}
 E('foto').addEventListener('change',e=>e.target.files[0]&&ler(e.target.files[0]));
-</script><div id=gate style="display:none;position:fixed;inset:0;z-index:999;background:#0d0d0f;color:#fff;font-family:Inter,sans-serif;align-items:center;justify-content:center;padding:24px;text-align:center"><div style="max-width:420px"><div style="font:700 26px Poppins,Inter">stratelle<span style="color:#FF7A1A">.</span></div><h2 style="font-size:26px;margin:18px 0 10px">Seus 3 testes grátis acabaram</h2><p style="color:#bbb;font-size:16px;line-height:1.5">A calculadora completa, sem limite, faz parte do Kit de Precificação 3D, junto com 50 peças prontas, orçamento e controle.</p><a href="https://pay.hotmart.com/K108719673C?off=qzsxc4v8" style="display:block;margin-top:20px;background:#FF7A1A;color:#0d0d0f;font-weight:900;padding:16px;border-radius:999px;text-decoration:none">Quero o kit · R$ 47</a></div></div>
+</script><div id=gate style="display:none;position:fixed;inset:0;z-index:999;background:#0d0d0f;color:#fff;font-family:Inter,sans-serif;align-items:center;justify-content:center;padding:24px;text-align:center"><div style="max-width:420px"><div style="font:700 26px Poppins,Inter">stratelle<span style="color:#FF7A1A">.</span></div><h2 style="font-size:26px;margin:18px 0 10px">Seus 3 testes grátis acabaram</h2><p style="color:#bbb;font-size:16px;line-height:1.5">A calculadora completa, sem limite, faz parte do Kit de Precificação 3D, junto com a planilha que calcula até 50 peças de uma vez, gera orçamento e controla suas vendas.</p><a href="https://pay.hotmart.com/K108719673C?off=qzsxc4v8" style="display:block;margin-top:20px;background:#FF7A1A;color:#0d0d0f;font-weight:900;padding:16px;border-radius:999px;text-decoration:none">Quero o kit · R$ 47</a></div></div>
 <script>(()=>{const K='stratelle_testes',MAX=3;let n=0;try{if(sessionStorage.getItem(K))return;n=+localStorage.getItem(K)||0}catch(e){return}
 if(n>=MAX){document.getElementById('gate').style.display='flex';return}
 const mark=()=>{document.removeEventListener('input',mark);document.removeEventListener('change',mark);n++;try{localStorage.setItem(K,n);sessionStorage.setItem(K,'1')}catch(e){}
