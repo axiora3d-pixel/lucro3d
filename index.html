@@ -1,5 +1,5 @@
 <!doctype html><html lang=pt-BR><head><meta charset=utf-8>
-<meta name=ver content="20261203e">
+<meta name=ver content="20261203f">
 <script>(()=>{try{const v=document.querySelector('meta[name=ver]').content;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name=ver content="([^"]+)"/);if(m&&m[1]!==v&&!sessionStorage.getItem('rl'+m[1])){sessionStorage.setItem('rl'+m[1],1);const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u)}}).catch(()=>{})}catch(e){}})()</script>
 
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#0d0d0f">
@@ -86,7 +86,9 @@ h2{font-size:26px;line-height:1.15;font-weight:900;margin:6px 0 6px}.p{color:var
 <section class=scr id=s5><div class=grow><h2>Onde você <b>vende</b>?</h2><div class=chips id=canais></div></div></section>
 
 <section class=scr id=s6><div class=grow><h2>Quanto você <b>cobra hoje</b> por essa peça?</h2><p class=p>Se ainda não vende, coloque quanto pensou em cobrar.</p>
-<div class=num><button onclick="st('v',-1)">−</button><input id=v type=number inputmode=decimal><button onclick="st('v',1)">+</button></div><div class=unit>reais</div></div>
+<div class=num><button onclick="st('v',-1)">−</button><input id=v type=number inputmode=decimal><button onclick="st('v',1)">+</button></div><div class=unit>reais</div>
+<h2 style="font-size:20px;margin-top:28px">Quanto gasta de <b>embalagem</b> por peça?</h2><p class=p>Caixa, saquinho, papel, etiqueta, brinde.</p>
+<div class=num><button onclick="st('e',-0.5)">−</button><input id=e type=number inputmode=decimal value=4.5><button onclick="st('e',0.5)">+</button></div><div class=unit>reais por peça</div></div>
 <button class=btn onclick=res()>Ver meu resultado</button></section>
 
 <section class=scr id=s7><div id=out></div>
@@ -107,7 +109,7 @@ function st(id,d){E(id).value=Math.max(0,+(V(id)+d).toFixed(2))}
 function setMin(t){t=Math.max(0,Math.round(t));E('hh').value=Math.floor(t/60);E('mm').value=t%60}
 function stm(d){setMin(V('hh')*60+V('mm')+d)}function nm(){setMin(V('hh')*60+V('mm'))}const HRS=()=>V('hh')+V('mm')/60;
 function chips(el,arr,fn){E(el).innerHTML=arr.map((a,i)=>`<button class=chip data-i=${i}>${a[0]}<small>${a[1]}</small></button>`).join('');E(el).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;E(el).querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');fn(arr[b.dataset.i])}}
-chips('tipos',T,t=>{lido('','',0);const o=t[0]=='Outro';E('outro').style.display=E('okOutro').style.display=o?'block':'none';S.m=t[4];S.e=t[5];S.nome=o?'':t[0];
+chips('tipos',T,t=>{lido('','',0);const o=t[0]=='Outro';E('outro').style.display=E('okOutro').style.display=o?'block':'none';S.m=t[4];S.e=t[5];E('e').value=t[5];S.nome=o?'':t[0];
 if(o){E('g').value='';E('hh').value='';E('mm').value='';E('nome').focus();return}E('g').value=t[2];setMin(t[3]*60);setTimeout(()=>go(2),180)});
 E('nome').oninput=()=>S.nome=E('nome').value.trim();
 const IM=[['Bambu Lab','A1 mini',80,2000,1],['Bambu Lab','A1',95,3300,1],['Bambu Lab','P1P',110,4500,1],['Bambu Lab','P1S',105,5500,1],['Bambu Lab','X1 Carbon',105,9000,1],['Bambu Lab','H2D',197,15000,1],
@@ -120,13 +122,15 @@ E('imp').onchange=setImp;E('imp').value=1;setImp();
 chips('rolos',RO,r=>E('r').value=r[2]);E('r').value=89.9;
 chips('canais',CA,c=>{S.c=CA.indexOf(c);setTimeout(()=>go(6),180)});
 function res(soMes){const N=Math.max(1,Math.round(V('n'))),hrs=HRS(),hm=V('w')/1000*.95+V('pi')/5000*1.3,ene=hrs*V('w')/1000*.95/N,des=hrs*V('pi')/5000*1.3/N,mo=S.m/60*25,PREP=30/60*25,prep=PREP/N;
-const fil=V('g')*V('r')/1000/N,fal=fil*.1,J=fil+fal+ene+des+mo+S.e+prep;
+const fil=V('g')*V('r')/1000/N,fal=fil*.1,J=fil+fal+ene+des+mo+V('e')+prep;
 const [cn,,com,tx]=CA[S.c],ideal=(J+tx)/(1-com-.06-.3),v=V('v'),liq=v*(1-com-.06)-tx-J;S.liq=liq;
 if(!soMes){E('out').innerHTML=(S.nome?`<h2 style="font-size:20px;margin-bottom:10px">${S.nome.replace(/</g,'&lt;')}</h2>`:'')+`<div class="verd ${liq<0?'bad':'ok'}"><span>${liq<0?'Você PERDE por peça':'Você lucra por peça'}</span><b>${R(Math.abs(liq))}</b>
 <p>${liq<0?'Cobrando '+R(v)+', cada venda tira dinheiro do seu bolso.':(v<ideal?'Dá lucro, mas abaixo dos 30% saudáveis.':'Preço saudável. Bom trabalho!')}</p></div>
 <div class=box><h3>PREÇO CERTO ${S.c==5?'(VENDA DIRETA)':'· '+cn.toUpperCase()}</h3><div class=row><span>Você cobra</span><b>${R(v)}</b></div><div class=row><span>Preço certo</span><b class=hl>${R(ideal)}</b></div></div>
 <div class=box><details><summary>Custo real: <span class=hl>${R(J)}</span> · ver detalhes ▾</summary>
-${[['Filamento',fil],['Falhas (10%)',fal],['Energia',ene],['Desgaste da impressora',des],['Seu tempo (acabamento)',mo],['Embalagem',S.e],[`Preparação da mesa${N>1?` (÷ ${N})`:''}`,prep]].map(([a,x])=>`<div class=row><span>${a}</span><b>${R(x)}</b></div>`).join('')}</details>
+${[['Filamento',fil],['Falhas (10%)',fal],['Energia',ene],['Desgaste da impressora',des],['Seu tempo (acabamento)',mo],['Embalagem',V('e')],[`Preparação da mesa${N>1?` (÷ ${N})`:''}`,prep]].map(([a,x])=>`<div class=row><span>${a}</span><b>${R(x)}</b></div>`).join('')}
+<h3 style="margin-top:14px">VENDENDO A ${R(v)}${S.c==5?'':' · '+cn.toUpperCase()}</h3>
+${[[com?`Taxa da plataforma (${Math.round(com*100)}%)`:'Taxa da plataforma',-v*com],...(tx?[['Tarifa fixa por venda',-tx]]:[]),['Imposto (6%)',-v*.06],['Custo real da peça',-J],['Sobra para você',liq]].map(([a,x],i,arr)=>`<div class=row><span>${a}</span><b style="color:${i==arr.length-1?(x<0?'var(--bad)':'var(--ok)'):'#fff'}">${x<0&&i<arr.length-1?'− '+R(-x):R(x)}</b></div>`).join('')}</details>
 <p style="color:#cfcfd4;margin-top:8px;font-size:15px">Só de filamento são ${R(fil)}. O resto (${R(J-fil)}) é o que quase todo mundo esquece.</p>
 <p style="color:#cfcfd4;margin-top:8px;font-size:15px">Hora da sua máquina: <b>${R(hm)}</b> (energia + desgaste).${N>1?` Valores por peça, com a mesa de ${N} peças dividida entre elas.`:''}</p></div>`;go(7);E('bar').style.width='100%'}
 const m=S.liq*V('q');E('mes').innerHTML=m<0?`São <b style="color:var(--bad)">${R(-m)}</b> de prejuízo por mês.`:`Lucro de <b style="color:var(--ok)">${R(m)}</b> por mês.`+(V('v')<ideal?` Com o preço certo: <b class=hl>${R(((ideal*(1-com-.06)-tx-J))*V('q'))}</b>.`:'')}
@@ -145,7 +149,7 @@ if(tt){if(/tempo/i.test(tt[0])){hh=(+tt[2]||0)*24+(+tt[4]||0);mm=+tt[6]||0}else{
 if(hh!==null&&!(hh||mm))hh=null;
 if(!g&&hh===null){st.textContent='⚠️ Não consegui ler os números. Tente uma foto mais de perto, reta e sem reflexo, ou escolha um tipo acima.';return}
 E('tipos').querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));E('outro').style.display=E('okOutro').style.display='none';
-S.m=10;S.e=3;S.nome='';E('g').value=g?String(+g.toFixed(2)):'';if(hh!==null)setMin(hh*60+mm);else{E('hh').value='';E('mm').value=''}
+S.m=10;S.e=3;E('e').value=3;S.nome='';E('g').value=g?String(+g.toFixed(2)):'';if(hh!==null)setMin(hh*60+mm);else{E('hh').value='';E('mm').value=''}
 lido(g?'✅ Li o peso na foto. Confira e toque em Próximo.':'⚠️ Não achei o peso na foto. Digite os gramas.',hh!==null?'✅ Li o tempo na foto. Confira e toque em Próximo.':'⚠️ Não achei o tempo na foto. Digite as horas e minutos.',false);
 st.textContent='';go(2)}catch(e){st.textContent='⚠️ Não deu para ler a foto. Tente de novo ou escolha um tipo acima.'}finally{E('foto').value=''}}
 E('foto').addEventListener('change',e=>e.target.files[0]&&ler(e.target.files[0]));
